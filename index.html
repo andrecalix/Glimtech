@@ -2,401 +2,511 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>GlimTech - Soluções Elétricas & Climatização (Ipatinga)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlimTech - Soluções Elétricas & Climatização (Ipatinga / MG)</title>
+  <meta name="description" content="Instalação e manutenção elétrica residencial e comercial, montagem de QDC, aterramento e climatização Split em Ipatinga e Vale do Aço.">
   <style>
-    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background-color: #0d1117; color: #f0f6fc; }
-    
-    header { background: linear-gradient(135deg, #090d16 0%, #161b22 100%); border-bottom: 2px solid #007bff; padding: 25px 20px; text-align: center; }
-    header h1 { margin: 0; color: #fff; font-size: 26px; }
-    header p { color: #8b949e; margin: 5px 0 15px 0; font-size: 14px; }
-    
-    .caixa-busca { position: relative; display: inline-block; width: 100%; max-width: 450px; }
-    #busca { width: 100%; padding: 12px 15px; font-size: 16px; border: 1px solid #30363d; border-radius: 6px; background-color: #161b22; color: #fff; outline: none; box-sizing: border-box; }
-    #busca:focus { border-color: #007bff; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background-color: #0d1117;
+      color: #f0f6fc;
+      line-height: 1.5;
+    }
 
-    .container-principal { display: flex; gap: 30px; padding: 30px; max-width: 1200px; margin: 0 auto; flex-wrap: wrap; justify-content: center; }
-    .catalogo { flex: 1; display: flex; gap: 20px; flex-wrap: wrap; align-content: flex-start; justify-content: center; }
-    
-    .item { background: #161b22; border: 1px solid #30363d; padding: 20px; border-radius: 10px; width: 190px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.3); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s; }
+    /* Topbar & Navegação */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 13, 22, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid #007bff;
+      padding: 12px 20px;
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+    }
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid #30363d;
+    }
+    .brand-texto strong {
+      display: block;
+      font-size: 17px;
+      line-height: 1.2;
+    }
+    .brand-texto span {
+      font-size: 12px;
+      color: #58a6ff;
+      font-weight: 600;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      background: #161b22;
+      color: #c9d1d9;
+      border: 1px solid #30363d;
+      padding: 8px 14px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: bold;
+      transition: all 0.2s;
+    }
+    .nav-link:hover, .nav-link.ativo {
+      border-color: #58a6ff;
+      color: #fff;
+    }
+    .nav-link.ativo {
+      background: #1f6feb;
+      border-color: #1f6feb;
+    }
+    .nav-zap {
+      background: #238636;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+    .nav-zap:hover { background: #2ea043; }
+
+    /* Hero Institucional */
+    .hero {
+      background: radial-gradient(circle at top right, rgba(31, 111, 235, 0.16), transparent 50%),
+                  linear-gradient(135deg, #090d16 0%, #161b22 100%);
+      border-bottom: 1px solid #30363d;
+      padding: 40px 20px;
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(88, 166, 255, 0.12);
+      color: #58a6ff;
+      border: 1px solid rgba(88, 166, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 12px 0;
+      font-size: clamp(24px, 3.5vw, 34px);
+      color: #fff;
+      max-width: 780px;
+      line-height: 1.25;
+    }
+    .hero p {
+      margin: 0 0 22px 0;
+      color: #8b949e;
+      font-size: 15px;
+      max-width: 700px;
+    }
+    .hero-acoes {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-hero-primary {
+      background: #238636;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+      transition: background 0.2s;
+    }
+    .btn-hero-primary:hover { background: #2ea043; }
+    .btn-hero-outline {
+      background: #161b22;
+      color: #58a6ff;
+      border: 1px solid #30363d;
+      padding: 12px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+      transition: border-color 0.2s;
+    }
+    .btn-hero-outline:hover { border-color: #58a6ff; }
+
+    /* Cards Institucionais de Especialidades */
+    .secao-especialidades {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 30px 20px 10px 20px;
+    }
+    .grid-especialidades {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .card-esp {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card-esp span {
+      font-size: 11px;
+      color: #58a6ff;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+    .card-esp h3 {
+      margin: 4px 0 6px 0;
+      font-size: 16px;
+      color: #f0f6fc;
+    }
+    .card-esp p {
+      margin: 0;
+      font-size: 13px;
+      color: #8b949e;
+    }
+
+    /* Divisor e Busca do Catálogo */
+    .barra-catalogo {
+      max-width: 1200px;
+      margin: 25px auto 0 auto;
+      padding: 25px 20px 10px 20px;
+      border-top: 1px solid #30363d;
+      text-align: center;
+    }
+    .barra-catalogo h2 {
+      margin: 0 0 6px 0;
+      font-size: 22px;
+      color: #fff;
+    }
+    .barra-catalogo p {
+      margin: 0 0 16px 0;
+      color: #8b949e;
+      font-size: 14px;
+    }
+    .caixa-busca {
+      position: relative;
+      display: inline-block;
+      width: 100%;
+      max-width: 480px;
+    }
+    #busca {
+      width: 100%;
+      padding: 12px 15px;
+      font-size: 15px;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      background-color: #161b22;
+      color: #fff;
+      outline: none;
+    }
+    #busca:focus { border-color: #58a6ff; }
+
+    /* Container Principal (Catálogo + Lateral Operacional) */
+    .container-principal {
+      display: flex;
+      gap: 30px;
+      padding: 20px 20px 40px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .catalogo {
+      flex: 1;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      justify-content: center;
+    }
+
+    .item {
+      background: #161b22;
+      border: 1px solid #30363d;
+      padding: 20px;
+      border-radius: 10px;
+      width: 195px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
     .item:hover { transform: translateY(-3px); border-color: #58a6ff; }
-    
-    .item img { width: 100%; height: 100px; object-fit: cover; margin: 0 auto 15px auto; background: #0d1117; border: 1px solid #30363d; border-radius: 6px; }
-    .item span.cat { font-size: 11px; color: #58a6ff; text-transform: uppercase; font-weight: bold; display: block; margin-bottom: 5px; }
+
+    .item img {
+      width: 100%;
+      height: 100px;
+      object-fit: cover;
+      margin: 0 auto 15px auto;
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+    }
+    .item span.cat {
+      font-size: 11px;
+      color: #58a6ff;
+      text-transform: uppercase;
+      font-weight: bold;
+      display: block;
+      margin-bottom: 5px;
+    }
     .item h4 { font-size: 15px; margin: 0 0 10px 0; color: #c9d1d9; }
     .item p { font-weight: bold; color: #3fb950; margin: 0 0 15px 0; font-size: 16px; }
-    
-    .item button { cursor: pointer; padding: 10px; border: none; border-radius: 6px; background: #238636; color: white; width: 100%; font-weight: bold; font-size: 14px; transition: background 0.2s; }
+
+    .item button {
+      cursor: pointer;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      background: #238636;
+      color: white;
+      width: 100%;
+      font-weight: bold;
+      font-size: 14px;
+      transition: background 0.2s;
+    }
     .item button:hover { background: #2ea043; }
 
     /* Coluna Lateral */
-    .lateral-direita { display: flex; flex-direction: column; gap: 20px; width: 330px; }
+    .lateral-direita { display: flex; flex-direction: column; gap: 20px; width: 335px; max-width: 100%; }
 
     /* Painel 1: Seu Pedido */
-    .carrinho { background: #161b22; border: 2px solid #238636; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+    .carrinho {
+      background: #161b22;
+      border: 2px solid #238636;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
     .carrinho h3 { margin-top: 0; color: #c9d1d9; border-bottom: 1px solid #30363d; padding-bottom: 10px; }
-    
+
     ul#lista-carrinho { padding-left: 20px; max-height: 220px; overflow-y: auto; color: #8b949e; }
     ul#lista-carrinho li { font-size: 14px; margin-bottom: 8px; }
-    
+
     .total-txt { font-size: 16px; color: #f0f6fc; margin: 15px 0; }
-    .btn-zap { cursor: pointer; background: #238636; color: white; border: none; border-radius: 6px; width: 100%; padding: 12px; font-size: 15px; font-weight: bold; transition: background 0.2s; }
+    .btn-zap {
+      cursor: pointer;
+      background: #238636;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      width: 100%;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
     .btn-zap:hover { background: #2ea043; }
 
     /* Painel 2: Instalação e Manutenção INTERATIVO */
-    .painel-servicos { background: #161b22; border: 2px solid #1f6feb; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+    .painel-servicos {
+      background: #161b22;
+      border: 2px solid #1f6feb;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
     .painel-servicos h3 { margin-top: 0; color: #58a6ff; border-bottom: 1px solid #30363d; padding-bottom: 10px; font-size: 16px; }
-    
+
     .label-etapa { font-size: 12px; color: #8b949e; display: block; margin-bottom: 6px; font-weight: bold; }
 
     .filtros-cat { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px; }
-    .btn-cat { background: #0d1117; color: #c9d1d9; border: 1px solid #30363d; padding: 8px; border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer; transition: all 0.2s; }
+    .btn-cat {
+      background: #0d1117;
+      color: #c9d1d9;
+      border: 1px solid #30363d;
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
     .btn-cat:hover { border-color: #58a6ff; }
     .btn-cat.ativo { background: #1f6feb; color: #fff; border-color: #1f6feb; }
 
-    .input-servico { width: 100%; padding: 10px; font-size: 13px; border: 1px solid #30363d; border-radius: 6px; background-color: #0d1117; color: #fff; outline: none; box-sizing: border-box; margin-bottom: 10px; }
+    .input-servico {
+      width: 100%;
+      padding: 10px;
+      font-size: 13px;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      background-color: #0d1117;
+      color: #fff;
+      outline: none;
+      margin-bottom: 10px;
+    }
     .input-servico:focus { border-color: #58a6ff; }
     textarea.input-servico { resize: vertical; height: 55px; font-family: inherit; }
 
-    .preview-valor { background: #0d1117; border: 1px dashed #3fb950; border-radius: 6px; padding: 8px 10px; margin-bottom: 10px; font-size: 13px; color: #3fb950; font-weight: bold; display: none; text-align: center; }
+    .preview-valor {
+      background: #0d1117;
+      border: 1px dashed #3fb950;
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      color: #3fb950;
+      font-weight: bold;
+      display: none;
+      text-align: center;
+    }
 
-    /* Opção de Parte Elétrica */
-    .opcao-eletrica { background: #0d1117; border: 1px solid #30363d; border-radius: 6px; padding: 10px; margin-bottom: 12px; }
-    .opcao-eletrica label { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #f0f6fc; font-weight: bold; cursor: pointer; }
+    .opcao-eletrica {
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+    .opcao-eletrica label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #f0f6fc;
+      font-weight: bold;
+      cursor: pointer;
+    }
     .opcao-eletrica input[type="checkbox"] { accent-color: #1f6feb; width: 15px; height: 15px; cursor: pointer; }
-    .nota-eletrica { display: none; font-size: 11px; color: #8b949e; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #30363d; line-height: 1.4; }
+    .nota-eletrica {
+      display: none;
+      font-size: 11px;
+      color: #8b949e;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #30363d;
+      line-height: 1.4;
+    }
     .nota-eletrica strong { color: #3fb950; }
 
-    /* Botões de Ação do Serviço */
     .acoes-servico { display: flex; flex-direction: column; gap: 8px; }
-    .btn-add-servico { cursor: pointer; background: #1f6feb; color: white; border: none; border-radius: 6px; width: 100%; padding: 10px; font-weight: bold; font-size: 13px; transition: background 0.2s; }
+    .btn-add-servico {
+      cursor: pointer;
+      background: #1f6feb;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      width: 100%;
+      padding: 10px;
+      font-weight: bold;
+      font-size: 13px;
+      transition: background 0.2s;
+    }
     .btn-add-servico:hover { background: #388bfd; }
 
-    .aviso-instalacao { font-size: 11px; color: #8b949e; margin-top: 12px; line-height: 1.4; border-top: 1px solid #30363d; padding-top: 10px; transition: all 0.3s; }
-    .aviso-destaque { background: rgba(31, 111, 235, 0.12); border: 1px solid #1f6feb; border-radius: 6px; padding: 8px; color: #c9d1d9; }
+    .aviso-instalacao {
+      font-size: 11px;
+      color: #8b949e;
+      margin-top: 12px;
+      line-height: 1.4;
+      border-top: 1px solid #30363d;
+      padding-top: 10px;
+      transition: all 0.3s;
+    }
+    .aviso-destaque {
+      background: rgba(31, 111, 235, 0.12);
+      border: 1px solid #1f6feb;
+      border-radius: 6px;
+      padding: 8px;
+      color: #c9d1d9;
+    }
+
+    /* Footer */
+    footer {
+      background: #090d16;
+      border-top: 1px solid #30363d;
+      padding: 25px 20px;
+      text-align: center;
+      color: #8b949e;
+      font-size: 13px;
+    }
   </style>
 </head>
 <body>
 
-  <header>
-    <h1>⚡ GlimTech - Soluções Elétricas & Climatização</h1>
-    <p>Catálogo Completo - Ipatinga / MG</p>
-    
-    <div class="caixa-busca">
-      <input type="text" id="busca" list="opcoes-componentes" oninput="filtrarProdutos()" placeholder="🔍 Selecione ou pesquise um componente...">
-      <datalist id="opcoes-componentes"></datalist>
+  <!-- TOPBAR INSTITUCIONAL + NAVEGAÇÃO -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <img src="logo.jpg" alt="Logo GlimTech" onerror="this.style.display='none'">
+        <div class="brand-texto">
+          <strong>⚡ GlimTech</strong>
+          <span>Soluções Elétricas & Climatização • Ipatinga / MG</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link ativo">🛠️ Serviços & Catálogo</a>
+        <a href="vitrine.html" class="nav-link">🛒 Aparelhos Recomendados (Vitrine)</a>
+        <a href="https://api.whatsapp.com/send?phone=5531982993352&text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20GlimTech%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener" class="nav-zap">📲 WhatsApp</a>
+      </nav>
     </div>
   </header>
 
-  <div class="container-principal">
-    <div class="catalogo" id="produtos-loja">
-      <p style="color: #8b949e;">Carregando catálogo...</p>
-    </div>
-
-    <div class="lateral-direita">
-      
-      <!-- PAINEL 1: SEU PEDIDO -->
-      <div class="carrinho">
-        <h3>🛒 Seu Pedido</h3>
-        <ul id="lista-carrinho">
-          <li style="list-style: none; margin-left: -20px;">Nenhum item adicionado.</li>
-        </ul>
-        <div class="total-txt"><strong>Total: R$ <span id="total">0.00</span></strong></div>
-        <button class="btn-zap" onclick="enviarWhatsApp()">Enviar Pedido no WhatsApp</button>
+  <!-- HERO INSTITUCIONAL -->
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="hero-tag">Atendimento Técnico em Ipatinga e Vale do Aço</span>
+      <h1>Instalações seguras, dentro da norma NBR 5410 e com acabamento limpo.</h1>
+      <p>
+        Montagem e reforma de quadros elétricos (DR/DPS), circuitos dedicados, iluminação e instalação completa de ar-condicionado Split Inverter. Monte seu orçamento abaixo ou confira nossa vitrine de aparelhos recomendados.
+      </p>
+      <div class="hero-acoes">
+        <a href="#catalogo-orcamento" class="btn-hero-primary">⚡ Montar Orçamento de Serviço / Material</a>
+        <a href="vitrine.html" class="btn-hero-outline">🛒 Ver Aparelhos Recomendados (Vitrine) →</a>
       </div>
+    </div>
+  </section>
 
-      <!-- PAINEL 2: INSTALAÇÃO E MANUTENÇÃO INTERATIVO -->
-      <div class="painel-servicos">
-        <h3>🔧 Instalação & Manutenção</h3>
-        
-        <span class="label-etapa">1. Escolha o tipo de atendimento:</span>
-        <div class="filtros-cat">
-          <button class="btn-cat ativo" onclick="selecionarCategoriaServico('Todos', this)">Todos</button>
-          <button class="btn-cat" onclick="selecionarCategoriaServico('Instalação', this)">❄️ Instalação</button>
-          <button class="btn-cat" onclick="selecionarCategoriaServico('Limpeza', this)">🧼 Limpeza</button>
-          <button class="btn-cat" onclick="selecionarCategoriaServico('Manutenção', this)">🛠️ Manutenção</button>
-          <button class="btn-cat" style="grid-column: span 2;" onclick="selecionarCategoriaServico('Desinstalação', this)">📦 Desinstalação</button>
-        </div>
-
-        <span class="label-etapa">2. Selecione o serviço / capacidade (BTUs):</span>
-        <select id="select-servico" class="input-servico" onchange="atualizarPreviewServico()">
-          <option value="">-- Escolha uma opção --</option>
-        </select>
-
-        <div id="preview-valor-servico" class="preview-valor"></div>
-
-        <!-- OPÇÃO DE PARTE ELÉTRICA -->
-        <div class="opcao-eletrica">
-          <label>
-            <input type="checkbox" id="check-eletrica" onchange="alternarNotaEletrica()">
-            ⚡ Preciso também da instalação elétrica
-          </label>
-          <div id="nota-eletrica" class="nota-eletrica">
-            Serviço elétrico cobrado à parte mediante visita técnica. <strong>Fechando o atendimento conosco, a visita não será cobrada!</strong>
-          </div>
-        </div>
-
-        <span class="label-etapa">3. Detalhes adicionais (opcional):</span>
-        <textarea id="obs-servico" class="input-servico" placeholder="Ex: Modelo do aparelho, andar, observações..."></textarea>
-        
-        <!-- BOTÕES DE AÇÃO DO SERVIÇO -->
-        <div class="acoes-servico">
-          <button class="btn-zap" onclick="enviarServicoDiretoWhatsApp()">📲 Enviar Solicitação no WhatsApp</button>
-          <button class="btn-add-servico" onclick="adicionarServicoAoPedido()">+ Incluir no Pedido Geral</button>
-        </div>
-
-        <div id="box-condicoes" class="aviso-instalacao">
-          <strong>*Condições de Instalação:</strong> Inclui até 3m de tubulação de cobre e suporte. Metragem extra cobrada à parte. Dreno e parte elétrica por conta do contratante (ou contratados à parte). Garantia de 3 meses (exceto raios, chuvas, ventos ou terceiros).
+  <!-- PILARES DE SERVIÇOS -->
+  <section class="secao-especialidades">
+    <div class="grid-especialidades">
+      <div class="card-esp">
+        <div>
+          <span>Elétrica Predial & Residencial</span>
+          <h3>Quadros de Distribuição (QDC) e Proteção</h3>
+          <p>Montagem organizada com barramentos, disjuntores dimensionados, proteção contra choques (DR) e surtos/raios (DPS).</p>
         </div>
       </div>
 
-    </div>
-  </div>
-
-  <script>
-    let produtosDB = [];
-    let servicosDB = [];
-    let carrinho = [];
-    let total = 0;
-
-    Promise.all([
-      fetch('produtos.json').then(res => res.json()),
-      fetch('servicos.json').then(res => res.json()).catch(() => [])
-    ]).then(([produtos, servicos]) => {
-      produtosDB = produtos;
-      servicosDB = servicos;
-      renderizarProdutos(produtosDB);
-      popularListaSuspensa('opcoes-componentes', produtosDB);
-      popularSelectServicos('Todos');
-    }).catch(error => {
-      console.error("Erro ao carregar dados:", error);
-    });
-
-    function popularListaSuspensa(elementId, lista) {
-      const datalist = document.getElementById(elementId);
-      datalist.innerHTML = '';
-      lista.forEach(item => {
-        let option = document.createElement('option');
-        option.value = item.nome;
-        datalist.appendChild(option);
-      });
-    }
-
-    function alternarNotaEletrica() {
-      const check = document.getElementById('check-eletrica').checked;
-      document.getElementById('nota-eletrica').style.display = check ? 'block' : 'none';
-    }
-
-    function selecionarCategoriaServico(categoria, botaoClicado) {
-      document.querySelectorAll('.btn-cat').forEach(btn => btn.classList.remove('ativo'));
-      botaoClicado.classList.add('ativo');
-      
-      popularSelectServicos(categoria);
-      atualizarPreviewServico();
-
-      const boxCondicoes = document.getElementById('box-condicoes');
-      if (categoria === 'Instalação') {
-        boxCondicoes.classList.add('aviso-destaque');
-      } else {
-        boxCondicoes.classList.remove('aviso-destaque');
-      }
-    }
-
-    function popularSelectServicos(categoria) {
-      const select = document.getElementById('select-servico');
-      select.innerHTML = '<option value="">-- Escolha uma opção --</option>';
-      
-      let filtrados = categoria === 'Todos' 
-        ? servicosDB 
-        : servicosDB.filter(s => s.categoria.toLowerCase() === categoria.toLowerCase());
-
-      filtrados.forEach(s => {
-        let option = document.createElement('option');
-        option.value = s.nome;
-        const precoNum = Number(s.preco) || 0;
-        const precoLabel = precoNum > 0 ? `R$ ${precoNum.toFixed(2)}` : `A combinar`;
-        option.textContent = `${s.nome} — ${precoLabel}`;
-        select.appendChild(option);
-      });
-    }
-
-    function atualizarPreviewServico() {
-      const nomeSelecionado = document.getElementById('select-servico').value;
-      const preview = document.getElementById('preview-valor-servico');
-      const boxCondicoes = document.getElementById('box-condicoes');
-
-      if (!nomeSelecionado) {
-        preview.style.display = 'none';
-        return;
-      }
-
-      let servico = servicosDB.find(s => s.nome === nomeSelecionado);
-      if (servico) {
-        const precoNum = Number(servico.preco) || 0;
-        preview.textContent = precoNum > 0
-          ? `Valor do Serviço: R$ ${precoNum.toFixed(2)}`
-          : `Valor do Serviço: A combinar`;
-        preview.style.display = 'block';
-
-        if (servico.categoria === 'Instalação') {
-          boxCondicoes.classList.add('aviso-destaque');
-        } else {
-          boxCondicoes.classList.remove('aviso-destaque');
-        }
-      }
-    }
-
-    function renderizarProdutos(lista) {
-      const container = document.getElementById('produtos-loja');
-      container.innerHTML = '';
-      
-      if (lista.length === 0) {
-        container.innerHTML = '<p style="color: #8b949e;">Nenhum produto encontrado.</p>';
-        return;
-      }
-
-      lista.forEach(prod => {
-        const precoNum = Number(prod.preco) || 0;
-        const precoFormatado = precoNum > 0 ? `R$ ${precoNum.toFixed(2)}` : `A combinar`;
-        const nomeSeguro = String(prod.nome).replace(/'/g, "\\'");
-
-        container.innerHTML += `
-          <div class="item">
-            <div>
-              <span class="cat">${prod.categoria}</span>
-              <img src="${prod.imagem}" alt="${prod.nome}" onerror="this.src='logo.jpg'">
-              <h4>${prod.nome}</h4>
-              <p>${precoFormatado}</p>
-            </div>
-            <button onclick="adicionar('${nomeSeguro}', ${precoNum})">+ Adicionar</button>
-          </div>
-        `;
-      });
-    }
-
-    function adicionar(nome, preco) {
-      const precoNum = Number(preco) || 0;
-      carrinho.push({ nome, preco: precoNum });
-      total += precoNum;
-      atualizarCarrinho();
-      document.getElementById('busca').value = '';
-      renderizarProdutos(produtosDB);
-    }
-
-    function limparCamposServico() {
-      document.getElementById('select-servico').value = '';
-      document.getElementById('obs-servico').value = '';
-      document.getElementById('check-eletrica').checked = false;
-      document.getElementById('nota-eletrica').style.display = 'none';
-      document.getElementById('preview-valor-servico').style.display = 'none';
-    }
-
-    function adicionarServicoAoPedido() {
-      let nomeServico = document.getElementById('select-servico').value;
-      let querEletrica = document.getElementById('check-eletrica').checked;
-      let obs = document.getElementById('obs-servico').value.trim();
-
-      if (!nomeServico && !querEletrica && !obs) {
-        alert('Escolha um serviço, marque a opção elétrica ou descreva o que precisa!');
-        return;
-      }
-
-      if (nomeServico) {
-        let servicoEncontrado = servicosDB.find(s => s.nome === nomeServico);
-        let precoServico = servicoEncontrado ? (Number(servicoEncontrado.preco) || 0) : 0.00;
-        let nomeFinal = `Serviço: ${nomeServico}` + (obs ? ` (${obs})` : '');
-        carrinho.push({ nome: nomeFinal, preco: precoServico });
-        total += precoServico;
-      } else if (obs) {
-        carrinho.push({ nome: `Solicitação: ${obs}`, preco: 0.00 });
-      }
-
-      if (querEletrica) {
-        carrinho.push({ nome: "Instalação Elétrica (Visita técnica com taxa, isenta/abonada ao fechar o serviço)", preco: 0.00 });
-      }
-      
-      atualizarCarrinho();
-      limparCamposServico();
-    }
-
-    function enviarServicoDiretoWhatsApp() {
-      let nomeServico = document.getElementById('select-servico').value;
-      let querEletrica = document.getElementById('check-eletrica').checked;
-      let obs = document.getElementById('obs-servico').value.trim();
-
-      if (!nomeServico && !querEletrica && !obs) {
-        alert('Selecione um serviço, marque a instalação elétrica ou escreva os detalhes antes de enviar!');
-        return;
-      }
-
-      let texto = "Olá! Gostaria de solicitar um atendimento técnico na GlimTech (Ipatinga):\n\n";
-
-      if (nomeServico) {
-        let servicoEncontrado = servicosDB.find(s => s.nome === nomeServico);
-        const precoNum = servicoEncontrado ? (Number(servicoEncontrado.preco) || 0) : 0;
-        let precoTxt = precoNum > 0 ? `R$ ${precoNum.toFixed(2)}` : "A combinar";
-        texto += `🔧 *Serviço:* ${nomeServico} (${precoTxt})\n`;
-      }
-
-      if (querEletrica) {
-        texto += `⚡ *Instalação Elétrica:* Sim, preciso de orçamento (ciente de que a visita técnica possui taxa, isenta/abonada caso o serviço seja fechado)\n`;
-      }
-
-      if (obs) {
-        texto += `📝 *Detalhes:* ${obs}\n`;
-      }
-
-      let telefone = "5531982993352";
-      let url = `https://api.whatsapp.com/send?phone=${telefone}&text=${encodeURIComponent(texto)}`;
-      window.open(url, '_blank');
-      limparCamposServico();
-    }
-
-    function atualizarCarrinho() {
-      const lista = document.getElementById('lista-carrinho');
-      lista.innerHTML = '';
-      
-      if (carrinho.length === 0) {
-        lista.innerHTML = '<li style="list-style: none; margin-left: -20px;">Nenhum item adicionado.</li>';
-      } else {
-        carrinho.forEach(item => {
-          const precoNum = Number(item.preco) || 0;
-          let li = document.createElement('li');
-          let precoTxt = precoNum > 0 ? `- R$ ${precoNum.toFixed(2)}` : `- (A combinar)`;
-          li.textContent = `${item.nome} ${precoTxt}`;
-          lista.appendChild(li);
-        });
-      }
-      document.getElementById('total').textContent = (Number(total) || 0).toFixed(2);
-    }
-
-    function filtrarProdutos() {
-      let termoDigitado = document.getElementById('busca').value.toLowerCase().trim();
-      let palavras = termoDigitado.split(/\s+/);
-
-      let filtrados = produtosDB.filter(p => {
-        let textoProduto = (p.nome + " " + p.categoria).toLowerCase();
-        return palavras.every(palavra => textoProduto.includes(palavra));
-      });
-
-      renderizarProdutos(filtrados);
-    }
-
-    function enviarWhatsApp() {
-      if (carrinho.length === 0) return alert('Adicione itens ao pedido primeiro!');
-      
-      let texto = "Olá! Gostaria de fazer o seguinte pedido na GlimTech (Ipatinga):\n\n";
-      carrinho.forEach(item => {
-        const precoNum = Number(item.preco) || 0;
-        let precoTxt = precoNum > 0 ? `R$ ${precoNum.toFixed(2)}` : `A combinar / Visita Técnica`;
-        texto += `- ${item.nome} (${precoTxt})\n`;
-      });
-      texto += `\n*Total Estimado: R$ ${(Number(total) || 0).toFixed(2)}*`;
-
-      let telefone = "5531982993352";
-      let url = `https://api.whatsapp.com/send?phone=${telefone}&text=${encodeURIComponent(texto)}`;
-      window.open(url, '_blank');
-    }
-  </script>
-
-</body>
-</html>
+      <div class="card-esp">
+        <div>
+          <span>Climatização Split</span>
+          <h3>Instalação, Higienização e Recarga</h3>
+          <p>Instalação de Split Inverter com tubulação
