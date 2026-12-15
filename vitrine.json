@@ -1,9 +1,9 @@
 {
   "config": {
-    "empresa": "Glimtech — Soluções Elétricas & Climatização",
+    "empresa": "GlimTech — Soluções Elétricas & Climatização",
     "cidade": "Ipatinga / Vale do Aço - MG",
     "whatsapp": "5531982993352",
-    "aviso_afiliado": "Curadoria técnica Glimtech: ao comprar pelos links abaixo em lojas parceiras, você adquire equipamentos compatíveis com nossos padrões de instalação sem pagar nada a mais por isso."
+    "aviso_afiliado": "Indicações técnicas GlimTech: links de afiliado na Shopee e no Mercado Livre. Ao comprar por eles, você adquire itens compatíveis com nossos padrões de instalação e apoia nosso trabalho sem pagar nada a mais por isso."
   },
   "produtos": [
     {
@@ -13,9 +13,9 @@
       "nome": "Ar-Condicionado Split Inverter 9.000 ou 12.000 BTUs (220V)",
       "descricao": "Tecnologia Inverter com serpentina de cobre e gás ecológico R-32. Ideal para ambientes residenciais com baixo consumo.",
       "observacao_tecnica": "Requer circuito exclusivo 220V com disjuntor bipolar 16A e aterramento.",
-      "link_afiliado": "https://www.magazinevoce.com.br/",
-      "loja_parceira": "Loja Parceira Magalu",
-      "ativo": true
+      "link_afiliado": "COLE_AQUI_SEU_LINK_MERCADO_LIVRE_OU_SHOPEE",
+      "loja_parceira": "Mercado Livre",
+      "ativo": false
     },
     {
       "id": "VIT-002",
@@ -24,9 +24,9 @@
       "nome": "Kit Proteção Surtos DPS Classe II + Disjuntor Residual DR",
       "descricao": "Proteção contra descargas atmosféricas, surtos da rede e choques elétricos para quadros de distribuição residenciais.",
       "observacao_tecnica": "Dimensionamento conforme padrão da instalação (monofásico, bifásico ou trifásico).",
-      "link_afiliado": "https://www.magazinevoce.com.br/",
-      "loja_parceira": "Loja Parceira Magalu",
-      "ativo": true
+      "link_afiliado": "COLE_AQUI_SEU_LINK_SHOPEE_OU_MERCADO_LIVRE",
+      "loja_parceira": "Shopee",
+      "ativo": false
     },
     {
       "id": "VIT-003",
@@ -35,9 +35,9 @@
       "nome": "Interruptor Inteligente Wi-Fi Touch (Sem ou Com Neutro)",
       "descricao": "Controle de iluminação pelo celular ou comando de voz com agendamento de horários.",
       "observacao_tecnica": "Verifique a disponibilidade de fio neutro na caixa 4x2 antes da compra.",
-      "link_afiliado": "https://www.magazinevoce.com.br/",
-      "loja_parceira": "Loja Parceira Magalu",
-      "ativo": true
+      "link_afiliado": "COLE_AQUI_SEU_LINK_SHOPEE_OU_MERCADO_LIVRE",
+      "loja_parceira": "Shopee",
+      "ativo": false
     }
   ]
 }
