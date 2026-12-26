@@ -3,8 +3,28 @@
     "empresa": "GlimTech — Soluções Elétricas & Climatização",
     "cidade": "Ipatinga / Vale do Aço - MG",
     "whatsapp": "5531982993352",
-    "aviso_afiliado": "Indicações técnicas GlimTech: links de afiliado na Shopee e no Mercado Livre. Ao comprar por eles, você adquire itens compatíveis com nossos padrões de instalação e apoia nosso trabalho sem pagar nada a mais por isso."
+    "aviso_afiliado": "Curadoria técnica GlimTech: selecione o equipamento ou ferramenta abaixo para acessar nossa coleção recomendada com as melhores condições e compatibilidade garantida."
   },
+  "banners_destaque": [
+    {
+      "id": "BAN-01",
+      "segmento": "Climatização Residencial",
+      "titulo": "Ar-Condicionado Split Inverter LG",
+      "subtitulo": "Modelos 9.000 a 18.000 BTUs • Alta eficiência energética e serpentina de cobre",
+      "cta": "Ver Seleção de Climatização ↗",
+      "link_segmento": "",
+      "ativo": true
+    },
+    {
+      "id": "BAN-02",
+      "segmento": "Ferramentas & Refrigeração",
+      "titulo": "Bomba de Vácuo para Refrigeração",
+      "subtitulo": "Equipamentos para vácuo técnico em instalações Split • Alta durabilidade",
+      "cta": "Ver Seleção de Ferramentas ↗",
+      "link_segmento": "",
+      "ativo": true
+    }
+  ],
   "produtos": [
     {
       "id": "VIT-001",
@@ -13,9 +33,8 @@
       "nome": "Ar-Condicionado Split Inverter 9.000 ou 12.000 BTUs (220V)",
       "descricao": "Tecnologia Inverter com serpentina de cobre e gás ecológico R-32. Ideal para ambientes residenciais com baixo consumo.",
       "observacao_tecnica": "Requer circuito exclusivo 220V com disjuntor bipolar 16A e aterramento.",
-      "link_afiliado": "COLE_AQUI_SEU_LINK_MERCADO_LIVRE_OU_SHOPEE",
-      "loja_parceira": "Mercado Livre",
-      "ativo": false
+      "link_afiliado": "",
+      "ativo": true
     },
     {
       "id": "VIT-002",
@@ -24,9 +43,8 @@
       "nome": "Kit Proteção Surtos DPS Classe II + Disjuntor Residual DR",
       "descricao": "Proteção contra descargas atmosféricas, surtos da rede e choques elétricos para quadros de distribuição residenciais.",
       "observacao_tecnica": "Dimensionamento conforme padrão da instalação (monofásico, bifásico ou trifásico).",
-      "link_afiliado": "COLE_AQUI_SEU_LINK_SHOPEE_OU_MERCADO_LIVRE",
-      "loja_parceira": "Shopee",
-      "ativo": false
+      "link_afiliado": "",
+      "ativo": true
     },
     {
       "id": "VIT-003",
@@ -35,9 +53,8 @@
       "nome": "Interruptor Inteligente Wi-Fi Touch (Sem ou Com Neutro)",
       "descricao": "Controle de iluminação pelo celular ou comando de voz com agendamento de horários.",
       "observacao_tecnica": "Verifique a disponibilidade de fio neutro na caixa 4x2 antes da compra.",
-      "link_afiliado": "COLE_AQUI_SEU_LINK_SHOPEE_OU_MERCADO_LIVRE",
-      "loja_parceira": "Shopee",
-      "ativo": false
+      "link_afiliado": "",
+      "ativo": true
     }
   ]
 }
